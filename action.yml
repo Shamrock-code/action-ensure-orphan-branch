@@ -42,7 +42,7 @@ runs:
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
         git checkout --orphan "$BRANCH_NAME"
         git rm -rf .
-        echo "# $BRANCH_NAME" > README.md
+        echo "Orphan branch name : $BRANCH_NAME" > README.md
         git add README.md
         git commit -m "Initial commit on orphan branch"
         git push origin "$BRANCH_NAME"

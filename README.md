@@ -1,20 +1,9 @@
-# action-ensure-orphan-branch
+# Ensure Orphan Branch
 
-Create a named orphan branch if it is missing. If the branch already exists, the action does nothing.
-
-The calling job must check out the repository first so `origin` is available. Creating the branch runs `git checkout --orphan` and `git rm -rf .` in that workspace.
-
-## Permissions
-
-```yaml
-permissions:
-  contents: write
-```
+GitHub composite action that creates a named orphan branch if it is missing. If the branch already exists, the action does nothing.
 
 ## Usage
 
-### Same repository (before the split)
-
 ```yaml
 name: Ensure Orphan Branch
 
@@ -30,45 +19,24 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/ensure-orphan-branch
-        with:
-          branch_name: orphan-branch
-```
-
-### Standalone repository (after the split)
-
-```yaml
-name: Ensure Orphan Branch
-
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-
-jobs:
-  ensure-orphan-branch:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
       - uses: Shamrock-code/action-ensure-orphan-branch@v1
         with:
           branch_name: orphan-branch
 ```
 
-Pin a commit SHA in production, matching other Shamrock extracted actions.
-
 ## Inputs
 
-| Input | Required | Default | Description |
-| --- | --- | --- | --- |
-| `branch_name` | no | `orphan-branch` | Branch to create when missing. |
+| Name | Required | Description |
+|------|----------|-------------|
+| `branch_name` | No | Branch to create when missing. Defaults to `orphan-branch`. |
 
-## Outputs
+## Requirements
 
-| Output | Description |
-| --- | --- |
-| `exists` | `true` if the branch already existed. |
+- The calling job must check out the repository first so `origin` is available.
+- Creating the branch runs `git checkout --orphan` and `git rm -rf .` in that workspace.
+- The new branch starts with a `README.md` that records the branch name: `Orphan branch name : $BRANCH_NAME`.
+- The job needs `contents: write` permission to push the branch when it is created.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
